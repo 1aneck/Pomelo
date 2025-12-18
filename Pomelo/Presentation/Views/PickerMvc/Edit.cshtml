@@ -1,0 +1,46 @@
+﻿@model Pomelo.Application.Dtos.PickerDto
+
+@{
+    ViewData["Title"] = "Upravit člena týmu";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Upravit člena: @Model.DisplayName</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email (nelze měnit)</label>
+                            <input asp-for="Email" class="form-control bg-light" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Zobrazené jméno</label>
+                            <input asp-for="DisplayName" class="form-control" />
+                            <span asp-validation-for="DisplayName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Role v projektu</label>
+                            <select asp-for="ProjectRole" class="form-select"
+                                    asp-items="Html.GetEnumSelectList<Pomelo.Domain.Entities.ProjectRole>()">
+                            </select>
+                            <span asp-validation-for="ProjectRole" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Zpět na seznam</a>
+                            <button type="submit" class="btn btn-warning">Uložit změny</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

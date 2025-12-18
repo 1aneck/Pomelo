@@ -1,0 +1,67 @@
+﻿@*@model IEnumerable<Pomelo.Application.Dtos.WedgeDto>
+
+<h2>Seznam Úkolů (Wedges)</h2>
+
+<p>
+    <a asp-action="Create">Vytvořit nový úkol</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.PomeloName)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>@Html.DisplayNameFor(model => model.Priority)</th>
+            <th>Akce</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.PomeloName)</td>
+                <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                <td>@Html.DisplayFor(modelItem => item.Priority)</td>
+                <td>
+                    <a href="#">Detaily</a> | 
+                    <a href="#">Upravit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>*@
+
+@model IEnumerable<Pomelo.Application.Dtos.WedgeDto>
+
+<div class="d-flex justify-content-between mb-3">
+    <h1>Wedges (Úkoly)</h1>
+    <a asp-controller="WedgeMvc" asp-action="Create" class="btn btn-success">Přidat úkol</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Název</th>
+            <th>Projekt</th>
+            <th>Stav</th>
+            <th>Přiřazeno</th>
+            <th>Akce</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td><span class="badge bg-light text-dark border">@item.PomeloName</span></td>
+                <td>@item.Status</td>
+                <td>@item.PickerDisplayName</td>
+                <td>
+                    <a asp-controller="WedgeMvc" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Upravit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

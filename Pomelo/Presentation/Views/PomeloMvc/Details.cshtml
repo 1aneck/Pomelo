@@ -1,0 +1,86 @@
+﻿@model IEnumerable<Pomelo.Application.Dtos.WedgeDto>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Projekty</a></li>
+        <li class="breadcrumb-item active">@ViewBag.ProjectName</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>📁 Projekt: @ViewBag.ProjectName</h1>
+    @if (User.HasClaim("ProjectRole", "PM"))
+    {
+        <a asp-action="ManageTeam" asp-route-id="@ViewBag.ProjectId" class="btn btn-outline-info">
+            👥 Správa týmu
+        </a>
+    }
+</div>
+
+<p class="lead text-muted">@ViewBag.ProjectDescription</p>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-3">
+        <h4>Tým</h4>
+        <div class="list-group shadow-sm">
+            @if (ViewBag.ProjectMembers != null && ((IEnumerable<dynamic>)ViewBag.ProjectMembers).Any())
+            {
+                foreach (var member in ViewBag.ProjectMembers)
+                {
+                    <div class="list-group-item">
+                        <strong>@member.DisplayName</strong>
+                        <div class="small text-muted">@member.ProjectRole</div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="list-group-item text-muted small">Žádní členové nebyli přiřazeni.</div>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4>Úkoly (Wedges)</h4>
+            <a asp-controller="WedgeMvc" asp-action="Create" asp-route-pomeloId="@ViewBag.ProjectId" class="btn btn-primary btn-sm">
+                Nový úkol
+            </a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-light border text-center">Tento projekt zatím nemá žádné úkoly.</div>
+        }
+        else
+        {
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Název</th>
+                        <th>Priorita</th>
+                        <th>Termín</th>
+                        <th>Řešitel</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var wedge in Model)
+                    {
+                        <tr>
+                            <td>@wedge.Title</td>
+                            <td><span class="badge @(wedge.Priority.ToString() == "High" ? "bg-danger" : "bg-secondary")">@wedge.Priority</span></td>
+                            <td>@wedge.DueDate</td>
+                            <td>@wedge.PickerDisplayName</td>
+                            <td class="text-end">
+                                <a asp-controller="WedgeMvc" asp-action="Detail" asp-route-id="@wedge.Id" class="btn btn-sm btn-outline-primary">Detail</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

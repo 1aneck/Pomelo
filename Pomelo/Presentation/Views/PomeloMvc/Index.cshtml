@@ -1,0 +1,90 @@
+﻿@*@model IEnumerable<Pomelo.Application.Dtos.PomeloDto>
+
+@{
+    ViewData["Title"] = "Seznam projektů";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>🍊 Seznam projektů (Pomela)</h1>
+    <a asp-action="Create" class="btn btn-warning shadow-sm">
+        <i class="bi bi-plus-lg"></i> Nový projekt
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Zatím nebyly vytvořeny žádné projekty. Začněte vytvořením prvního projektu!
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover border">
+            <thead class="table-light">
+                <tr>
+                    <th>Název projektu</th>
+                    <th>Popis</th>
+                    <th class="text-end">Akce</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@item.Name</td>
+                        <td>
+                            @if (string.IsNullOrEmpty(item.Description))
+                            {
+                                <span class="text-muted italic">Bez popisu</span>
+                            }
+                            else
+                            {
+                                @(item.Description.Length > 100 ? item.Description.Substring(0, 97) + "..." : item.Description)
+                            }
+                        </td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-secondary" disabled>Detail</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<div class="mt-3">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-link">Zpět na hlavní nástěnku</a>
+</div>*@
+
+@model IEnumerable<Pomelo.Application.Dtos.PomeloDto>
+
+<div class="d-flex justify-content-between mb-3">
+	<h1>Moje Pomela (Projekty)</h1>
+	<a asp-controller="PomeloMvc" asp-action="Create" class="btn btn-warning">Nový projekt</a>
+</div>
+
+<table class="table table-hover">
+	<thead>
+		<tr>
+			<th>Název</th>
+			<th class="text-end">Akce</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@item.Name</td>
+				<td class="text-end">
+					<a asp-controller="PomeloMvc" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Upravit</a>
+
+					<a asp-controller="PomeloMvc" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Úkoly</a>
+
+					<a asp-controller="PomeloMvc" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Otevřít projekt</a>
+
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

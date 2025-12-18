@@ -1,0 +1,16 @@
+﻿@model Pomelo.Application.Dtos.WedgeDto
+
+<form asp-action="Create">
+    <label>Projekt</label>
+    <select asp-for="PomeloId" asp-items="ViewBag.Pomelos" class="form-control"></select>
+
+    <label>Název</label>
+    <input asp-for="Title" class="form-control" />
+
+    <label>Přiřazený Picker</label>
+    <select asp-for="PickerId" asp-items="ViewBag.Pickers" class="form-control">
+        <option value="">-- Nepřiřazeno --</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary">Uložit</button>
+</form>

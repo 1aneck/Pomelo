@@ -1,0 +1,25 @@
+﻿@model Pomelo.Application.Dtos.PomeloDto
+
+<h1>🍊 Upravit projekt</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Název projektu</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Popis</label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-warning">Uložit změny</button>
+            <a asp-action="Index" class="btn btn-link">Zpět na seznam</a>
+        </form>
+    </div>
+</div>

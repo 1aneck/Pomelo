@@ -1,0 +1,63 @@
+﻿@model Pomelo.Application.Dtos.WedgeDto
+
+@{
+    ViewData["Title"] = "Detail úkolu";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="PomeloMvc" asp-action="Index">Projekty</a></li>
+            <li class="breadcrumb-item">
+                <a asp-controller="PomeloMvc" asp-action="Details" asp-route-id="@Model.PomeloId">
+                    @ViewBag.ProjectName
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Detail úkolu</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-sm">
+        <div class="card-header @(Model.Priority.ToString() == "High" ? "bg-danger" : "bg-primary") text-white d-flex justify-content-between">
+            <h3 class="mb-0">@Model.Title</h3>
+            <span class="badge bg-light text-dark align-self-center">@Model.Priority priorita</span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h5>Popis úkolu</h5>
+                    <p class="text-justify" style="white-space: pre-wrap;">@Model.Description</p>
+                </div>
+                <div class="col-md-4 border-start">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <label class="text-muted d-block">Řešitel:</label>
+                            <strong>👤 @(string.IsNullOrEmpty(Model.PickerDisplayName) ? "Nepřiřazeno" : Model.PickerDisplayName)</strong>
+                        </li>
+                        <li class="mb-3">
+                            <label class="text-muted d-block">Termín dokončení:</label>
+                            <strong class="@(Model.DueDate < DateTime.Now ? "text-danger" : "")">
+                                📅 @Model.DueDate
+                            </strong>
+                        </li>
+                        <li class="mb-3">
+                            <label class="text-muted d-block">Projekt:</label>
+                            <strong>📁 @ViewBag.ProjectName</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-light d-flex justify-content-between">
+            <a asp-controller="PomeloMvc" asp-action="Details" asp-route-id="@Model.PomeloId" class="btn btn-outline-secondary">
+                Zpět na projekt
+            </a>
+            <div>
+                @if (User.HasClaim("ProjectRole", "PM"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Upravit úkol</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

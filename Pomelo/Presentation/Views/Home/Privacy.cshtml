@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "O projektu Pomelo";
+}
+
+<div class="container mt-4">
+    <h1 class="display-4 text-warning">🍊 Projekt Pomelo</h1>
+    <p class="lead">Nástroj pro agilní správu projektů a sledování úkolů (Wedges).</p>
+
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <h3>Použité technologie</h3>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Backend:</strong> .NET 8.0 (C#), ASP.NET Core</li>
+                <li class="list-group-item"><strong>Databáze:</strong> MS SQL Server, Entity Framework Core</li>
+                <li class="list-group-item"><strong>Identita:</strong> ASP.NET Core Identity & Cookie Authentication</li>
+                <li class="list-group-item"><strong>API:</strong> RESTful API s Swagger-UI</li>
+                <li class="list-group-item"><strong>Frontend:</strong> Razor Views</li>
+                <li class="list-group-item"><strong>Deployment:</strong> Azure App Service</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h3 class="mb-4">Technické výzvy a řešení</h3>
+            <div class="accordion shadow-sm" id="challengesAccordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c1">
+                            <strong>Business logika vs. UI</strong>
+                        </button>
+                    </h2>
+                    <div id="c1" class="accordion-collapse collapse" data-bs-parent="#challengesAccordion">
+                        <div class="accordion-body">
+                            <strong>Problém:</strong> Přetížení kontrolerů (Fat Controllers) a špatná testovatelnost kódu.<br>
+                            <strong>Technologie:</strong> <code>Service Layer Pattern</code> & <code>Dependency Injection</code>.<br>
+                            <strong>Výsledek:</strong> Veškerá logika správy projektů (Pomelos) a úkolů (Wedges) je izolována v servisech, což umožňuje snadnou údržbu a znovupoužitelnost kódu.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2">
+                            <strong>Hybridní uživatelský model</strong>
+                        </button>
+                    </h2>
+                    <div id="c2" class="accordion-collapse collapse" data-bs-parent="#challengesAccordion">
+                        <div class="accordion-body">
+                            <strong>Problém:</strong> Potřeba propojit standardní přihlašování s doménovými daty o členech týmu.<br>
+                            <strong>Technologie:</strong> <code>ASP.NET Core Identity</code> & <code>Custom Claims</code>.<br>
+                            <strong>Výsledek:</strong> Propojení <code>AppUser</code> s entitou <code>Picker</code>. Autorizace není vázána jen na role, ale na specifická tvrzení (Claims), což umožňuje dynamické řízení přístupu (např. sekce registrace přístupná pouze pro PM).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c3">
+                            <strong>Relace a integrita databázového schématu</strong>
+                        </button>
+                    </h2>
+                    <div id="c3" class="accordion-collapse collapse" data-bs-parent="#challengesAccordion">
+                        <div class="accordion-body">
+                            <strong>Výzva:</strong> Navržení robustního schématu, které reflektuje reálnou hierarchii projektového řízení.<br>
+                            <strong>Technologie:</strong> <code>EF Core Code First</code>, <code>Fluent API</code>, <code>Navigation Properties</code>.<br><br>
+
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Relace</th>
+                                            <th>Typ (Kardinalita)</th>
+                                            <th>Technické řešení</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Pomelo & Wedge</strong></td>
+                                            <td>1 : N (One-to-Many)</td>
+                                            <td>Každý projekt (Pomelo) vlastní kolekci úkolů. Odstranění projektu vyvolává kaskádové mazání úkolů pro zachování čistoty DB.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Picker & Wedge</strong></td>
+                                            <td>1 : N (One-to-Many)</td>
+                                            <td>Vazba mezi řešitelem a úkolem. Implementováno jako <code>Nullable</code>, což umožňuje existenci úkolů v "backlogu" bez přiděleného řešitele.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Pomelo & Picker</strong></td>
+                                            <td>M : N (Many-to-Many)</td>
+                                            <td>Klíčová relace pro týmovou spolupráci. Implementována bez explicitní vazební entity pomocí stínové tabulky v EF Core, což zjednodušuje dotazování (LINQ <code>.Include</code>).</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <strong>Výsledek:</strong> Schéma umožňuje komplexní dotazy (např. "najdi všechny úkoly člena týmu X na projektu Y") při zachování vysokého výkonu díky indexaci cizích klíčů.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+﻿@model Pomelo.Application.Dtos.WedgeDto
+
+@{
+    ViewData["Title"] = "Upravit úkol";
+}
+
+<h1>🔧 Upravit úkol: @Model.Title</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Název úkolu</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Popis</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Stav</label>
+                    <select asp-for="Status" asp-items="Html.GetEnumSelectList<Pomelo.Domain.Entities.WedgeStatus>()" class="form-select"></select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Priorita</label>
+                    <select asp-for="Priority" asp-items="Html.GetEnumSelectList<Pomelo.Domain.Entities.WedgePriority>()" class="form-select"></select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Přiřazený člen týmu</label>
+                <select asp-for="PickerId" asp-items="ViewBag.Pickers" class="form-select">
+                    <option value="">-- Nepřiřazeno --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Projekt (Pomelo)</label>
+                <select asp-for="PomeloId" asp-items="ViewBag.Pomelos" class="form-select"></select>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Uložit změny</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Zrušit</a>
+            </div>
+        </form>
+    </div>
+</div>

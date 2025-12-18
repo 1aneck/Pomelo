@@ -1,0 +1,16 @@
+﻿@model Pomelo.Application.Dtos.PomeloDto
+
+<h2>Nový projekt (Pomelo)</h2>
+
+<form asp-action="Create">
+    <div class="mb-3">
+        <label>Název projektu</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Popis</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-warning">Vytvořit projekt</button>
+    <a asp-action="Index" class="btn btn-link">Zpět na seznam</a>
+</form>

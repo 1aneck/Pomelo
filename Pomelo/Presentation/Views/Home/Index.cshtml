@@ -1,0 +1,32 @@
+﻿@using Pomelo.Domain.Entities
+
+<div class="text-center mt-5">
+    <h1>Vítejte v systému Pomelo</h1>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="mt-4">
+            <p>Jste přihlášeni. Můžete spravovat své projekty a úkoly.</p>
+
+            @if (User.HasClaim("ProjectRole", "PM"))
+            {
+                <div class="card bg-light mx-auto" style="max-width: 400px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Administrace týmu</h5>
+                        <p class="card-text">Jako PM můžete do systému přidat nového kolegu.</p>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-primary">
+                            ➕ Registrovat nového člena
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="mt-4">
+            <p>Pro přístup k projektům se prosím přihlaste.</p>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-warning btn-lg">Vstoupit do aplikace</a>
+        </div>
+    }
+</div>
